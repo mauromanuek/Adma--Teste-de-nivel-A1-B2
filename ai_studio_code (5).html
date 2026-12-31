@@ -1,0 +1,2527 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#101B32">
+<title>AdMa English Center | Placement Test A1–B2</title>
+<style>
+  :root {
+    --navy: #101B32;
+    --navy-light: #19294A;
+    --blue: #087CF0;
+    --blue-dark: #0663C2;
+    --blue-soft: #EBF4FF;
+    --gold: #E5B93F;
+    --gold-soft: #FDF8E8;
+    --gold-border: #F2D67B;
+    --whatsapp: #16A34A;
+    --whatsapp-dark: #15803D;
+    --white: #FFFFFF;
+    --bg: #F3F6FA;
+    --surface: #F8FAFC;
+    --ink: #172238;
+    --muted: #64748B;
+    --line: #E2E8F0;
+    --line-strong: #CBD5E1;
+    --success: #15803D;
+    --success-bg: #F0FDF4;
+    --success-border: #86EFAC;
+    --danger: #B91C1C;
+    --danger-bg: #FEF2F2;
+    --danger-border: #FCA5A5;
+    --warning: #B45309;
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 18px;
+    --shadow-sm: 0 2px 10px rgba(16, 27, 50, 0.05);
+    --shadow-md: 0 12px 32px rgba(16, 27, 50, 0.08);
+    --transition: 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  button, input, textarea {
+    font-family: inherit;
+  }
+
+  .app-shell {
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Header Institucional */
+  .topbar {
+    background: var(--navy);
+    color: var(--white);
+    border-bottom: 3px solid var(--gold);
+    padding: 14px 20px;
+    position: sticky;
+    top: 0;
+    z-index: 30;
+  }
+
+  .topbar-inner {
+    max-width: 920px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+  }
+
+  .brand-mark {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(229, 185, 63, 0.48);
+    display: grid;
+    place-items: center;
+    color: var(--gold);
+    font-weight: 800;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+
+  .brand-text {
+    min-width: 0;
+  }
+
+  .brand-name {
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 0.9px;
+    text-transform: uppercase;
+    color: var(--white);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .brand-sub {
+    font-size: 12px;
+    color: #CBD5E1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .topbar-badge {
+    background: rgba(229, 185, 63, 0.16);
+    color: var(--gold);
+    border: 1px solid rgba(229, 185, 63, 0.35);
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    flex-shrink: 0;
+  }
+
+  /* Main Container */
+  .main-stage {
+    flex: 1;
+    width: 100%;
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 22px 16px 36px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .screen {
+    display: none;
+    flex: 1;
+    flex-direction: column;
+  }
+
+  .screen.active {
+    display: flex;
+    animation: fadeSlideIn 260ms var(--transition);
+  }
+
+  @keyframes fadeSlideIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .screen.active, .question-card { animation: none !important; }
+  }
+
+  .card {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    padding: 28px;
+  }
+
+  .card-full {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  /* Typography & Intro */
+  .kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.9px;
+    color: var(--blue);
+    margin-bottom: 8px;
+  }
+
+  .title-lg {
+    margin: 0 0 8px;
+    font-size: clamp(24px, 4.2vw, 34px);
+    color: var(--navy);
+    line-height: 1.18;
+  }
+
+  .subtitle {
+    margin: 0;
+    color: var(--muted);
+    font-size: 15px;
+  }
+
+  .intro-header {
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 22px;
+  }
+
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 22px;
+  }
+
+  .stat-box {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    padding: 14px 16px;
+  }
+
+  .stat-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+    color: var(--muted);
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+
+  .stat-value {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--navy);
+  }
+
+  .info-banner {
+    background: var(--blue-soft);
+    border: 1px solid #BFDBFE;
+    border-left: 4px solid var(--blue);
+    border-radius: var(--radius-md);
+    padding: 16px 18px;
+    margin-bottom: 22px;
+  }
+
+  .info-banner h3 {
+    margin: 0 0 8px;
+    font-size: 14px;
+    color: var(--navy);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .info-banner ul {
+    margin: 0;
+    padding-left: 18px;
+    font-size: 14px;
+    color: #334155;
+  }
+
+  .info-banner li + li {
+    margin-top: 5px;
+  }
+
+  .resume-banner {
+    display: none;
+    background: var(--gold-soft);
+    border: 1px solid var(--gold-border);
+    border-radius: var(--radius-md);
+    padding: 14px 16px;
+    margin-bottom: 20px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .resume-banner.visible {
+    display: flex;
+  }
+
+  .resume-banner p {
+    margin: 0;
+    font-size: 14px;
+    color: #5C4404;
+  }
+
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+
+  .field {
+    margin-bottom: 14px;
+  }
+
+  .field label {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 6px;
+  }
+
+  .req {
+    color: var(--danger);
+  }
+
+  .input, .textarea {
+    width: 100%;
+    padding: 13px 14px;
+    border: 1.5px solid var(--line-strong);
+    border-radius: var(--radius-sm);
+    font-size: 16px;
+    color: var(--ink);
+    background: var(--white);
+    transition: border-color var(--transition), box-shadow var(--transition);
+  }
+
+  .textarea {
+    min-height: 170px;
+    resize: vertical;
+    line-height: 1.6;
+  }
+
+  .input:focus, .textarea:focus {
+    outline: none;
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px rgba(8, 124, 240, 0.14);
+  }
+
+  .input.invalid {
+    border-color: var(--danger);
+  }
+
+  .field-error {
+    display: none;
+    margin-top: 6px;
+    font-size: 13px;
+    color: var(--danger);
+    font-weight: 600;
+  }
+
+  .field-error.visible {
+    display: block;
+  }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
+    padding: 13px 22px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background var(--transition), transform var(--transition), border-color var(--transition), opacity var(--transition);
+    min-height: 48px;
+    text-decoration: none;
+  }
+
+  .btn:active:not(:disabled) { transform: translateY(1px); }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  .btn-primary { background: var(--blue); color: var(--white); }
+  .btn-primary:hover:not(:disabled) { background: var(--blue-dark); }
+  .btn-navy { background: var(--navy); color: var(--white); }
+  .btn-navy:hover:not(:disabled) { background: var(--navy-light); }
+  .btn-whatsapp { background: var(--whatsapp); color: var(--white); }
+  .btn-whatsapp:hover:not(:disabled) { background: var(--whatsapp-dark); }
+  .btn-gold { background: var(--gold); color: var(--navy); }
+  .btn-gold:hover:not(:disabled) { background: #D6A82E; }
+  .btn-secondary { background: var(--white); color: var(--navy); border-color: var(--line-strong); }
+  .btn-secondary:hover:not(:disabled) { background: var(--surface); border-color: var(--navy); }
+  .btn-ghost { background: transparent; color: var(--muted); padding: 10px 14px; min-height: 42px; }
+  .btn-ghost:hover:not(:disabled) { color: var(--navy); background: var(--surface); }
+  .btn-lg { width: 100%; padding: 15px 24px; font-size: 16px; }
+
+  /* Level Intro Screen */
+  .level-hero {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 28px;
+    align-items: center;
+    margin: auto 0;
+    padding: 12px 0;
+  }
+
+  .level-illustration-frame {
+    background: linear-gradient(145deg, #F8FBFF, #EBF4FF);
+    border: 1px solid #D3E4FA;
+    border-radius: var(--radius-lg);
+    padding: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .level-illustration-frame svg {
+    width: 100%;
+    height: auto;
+    max-width: 360px;
+    display: block;
+  }
+
+  .level-pill-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--navy);
+    color: var(--gold);
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.7px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  .level-highlights {
+    list-style: none;
+    padding: 0;
+    margin: 16px 0 0;
+    display: grid;
+    gap: 8px;
+  }
+
+  .level-highlights li {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 14px;
+    color: #334155;
+  }
+
+  .level-highlights li::before {
+    content: "✓";
+    color: var(--blue);
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+
+  /* Progress Panel */
+  .progress-panel {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    padding: 14px 18px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .progress-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+  }
+
+  .progress-counter {
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    color: var(--navy);
+  }
+
+  .progress-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+    flex-wrap: wrap;
+  }
+
+  .skip-pill {
+    background: var(--gold-soft);
+    color: var(--warning);
+    border: 1px solid var(--gold-border);
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 800;
+  }
+
+  .progress-pct {
+    color: var(--blue);
+    font-weight: 800;
+    font-size: 13px;
+  }
+
+  .progress-track {
+    width: 100%;
+    height: 8px;
+    background: var(--line);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--blue), #2F9BFF);
+    border-radius: 999px;
+    transition: width 260ms ease;
+  }
+
+  /* Question Card */
+  .question-card {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    padding: 28px;
+    animation: cardEnter 220ms var(--transition);
+  }
+
+  @keyframes cardEnter {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .q-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+  }
+
+  .q-badges {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .badge-level {
+    background: var(--navy);
+    color: var(--gold);
+    border-radius: 6px;
+    padding: 4px 10px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.4px;
+  }
+
+  .badge-skill {
+    background: var(--blue-soft);
+    color: var(--blue-dark);
+    border-radius: 6px;
+    padding: 4px 10px;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+  }
+
+  .q-prompt {
+    font-size: clamp(18px, 2.5vw, 22px);
+    font-weight: 700;
+    color: var(--navy);
+    margin: 0 0 18px;
+    line-height: 1.4;
+    overflow-wrap: break-word;
+  }
+
+  .passage-box {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--blue);
+    border-radius: var(--radius-md);
+    padding: 16px 18px;
+    margin-bottom: 20px;
+    font-size: 15px;
+    color: #334155;
+    line-height: 1.65;
+  }
+
+  .audio-box {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    padding: 16px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+  }
+
+  .btn-audio {
+    background: var(--navy);
+    color: var(--white);
+    padding: 12px 20px;
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+    font-weight: 700;
+    min-height: 46px;
+  }
+
+  .btn-audio:hover:not(:disabled) { background: var(--navy-light); }
+  .btn-audio.playing { background: var(--blue); }
+
+  .audio-info {
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .audio-info strong {
+    display: block;
+    color: var(--navy);
+    font-size: 13px;
+  }
+
+  /* Options */
+  .options-list {
+    display: grid;
+    gap: 11px;
+    margin-bottom: 24px;
+  }
+
+  .option-item {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 16px;
+    border: 1.5px solid var(--line);
+    border-radius: var(--radius-md);
+    background: var(--white);
+    cursor: pointer;
+    transition: border-color var(--transition), background var(--transition), box-shadow var(--transition);
+    min-height: 54px;
+  }
+
+  .option-item:hover {
+    border-color: #93C5FD;
+    background: #F8FBFF;
+  }
+
+  .option-item input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .option-letter {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    background: var(--surface);
+    border: 1px solid var(--line-strong);
+    color: var(--navy);
+    font-size: 13px;
+    font-weight: 800;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    transition: all var(--transition);
+  }
+
+  .option-text {
+    font-size: 16px;
+    color: var(--ink);
+    font-weight: 500;
+    flex: 1;
+    overflow-wrap: break-word;
+  }
+
+  .option-item.selected {
+    border-color: var(--blue);
+    background: var(--blue-soft);
+    box-shadow: 0 0 0 1px var(--blue);
+  }
+
+  .option-item.selected .option-letter {
+    background: var(--blue);
+    border-color: var(--blue);
+    color: var(--white);
+  }
+
+  .option-item.selected .option-text {
+    color: var(--navy);
+    font-weight: 700;
+  }
+
+  /* Special Option: This is not my level */
+  .option-divider {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 4px 0;
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+  }
+
+  .option-divider::before, .option-divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--line);
+  }
+
+  .option-item.not-my-level {
+    border-style: dashed;
+    border-color: #CBD5E1;
+    background: #FAFAF9;
+  }
+
+  .option-item.not-my-level:hover {
+    border-color: var(--gold);
+    background: var(--gold-soft);
+  }
+
+  .option-item.not-my-level .option-letter {
+    background: var(--gold-soft);
+    border-color: var(--gold-border);
+    color: var(--warning);
+    font-size: 15px;
+  }
+
+  .option-item.not-my-level.selected {
+    border-style: solid;
+    border-color: var(--gold);
+    background: var(--gold-soft);
+    box-shadow: 0 0 0 1px var(--gold);
+  }
+
+  .option-item.not-my-level.selected .option-letter {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: var(--navy);
+  }
+
+  .option-item.not-my-level.selected .option-text {
+    color: #5C4404;
+  }
+
+  .card-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+  }
+
+  /* Adaptive Notice Screen */
+  .notice-box-center {
+    max-width: 580px;
+    margin: auto;
+    text-align: center;
+    padding: 16px 0;
+  }
+
+  .notice-icon {
+    width: 64px;
+    height: 64px;
+    border-radius: 16px;
+    background: var(--gold-soft);
+    border: 1.5px solid var(--gold-border);
+    color: var(--warning);
+    display: inline-grid;
+    place-items: center;
+    margin-bottom: 16px;
+  }
+
+  .notice-box-center h2 {
+    margin: 0 0 10px;
+    font-size: 24px;
+    color: var(--navy);
+  }
+
+  .notice-box-center p {
+    margin: 0 0 22px;
+    color: var(--muted);
+    font-size: 15px;
+  }
+
+  /* Writing & Speaking Screens */
+  .word-counter {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 8px;
+    font-size: 13px;
+    color: var(--muted);
+    font-weight: 600;
+  }
+
+  .speaking-list {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--navy);
+    border-radius: var(--radius-md);
+    padding: 16px 18px;
+    margin-bottom: 20px;
+  }
+
+  .speaking-list ol {
+    margin: 8px 0 0;
+    padding-left: 20px;
+    font-size: 14px;
+    color: var(--ink);
+  }
+
+  .speaking-list li + li {
+    margin-top: 6px;
+  }
+
+  /* Result Screen */
+  .result-hero-card {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    gap: 24px;
+    align-items: center;
+    background: linear-gradient(135deg, var(--navy) 0%, #172B50 100%);
+    color: var(--white);
+    border-radius: var(--radius-lg);
+    padding: 26px;
+    margin-bottom: 24px;
+    border-bottom: 4px solid var(--gold);
+  }
+
+  .result-kicker {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 6px;
+  }
+
+  .result-level-title {
+    margin: 0 0 8px;
+    font-size: clamp(24px, 4vw, 32px);
+    color: var(--white);
+    line-height: 1.2;
+  }
+
+  .result-level-desc {
+    margin: 0 0 14px;
+    font-size: 14px;
+    color: #DCE6F7;
+  }
+
+  .result-student-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 16px;
+    font-size: 13px;
+    color: #CBD5E1;
+  }
+
+  .result-student-meta strong {
+    color: var(--white);
+  }
+
+  .result-svg-box {
+    background: rgba(255, 255, 255, 0.96);
+    border-radius: var(--radius-md);
+    padding: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .result-svg-box svg {
+    width: 100%;
+    max-width: 260px;
+    height: auto;
+    display: block;
+  }
+
+  .metrics-4 {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+
+  .metric-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    padding: 14px 16px;
+  }
+
+  .metric-card.primary { background: var(--blue-soft); border-color: #BFDBFE; }
+  .metric-card.correct { background: var(--success-bg); border-color: var(--success-border); }
+  .metric-card.incorrect { background: var(--danger-bg); border-color: var(--danger-border); }
+  .metric-card.skipped { background: var(--gold-soft); border-color: var(--gold-border); }
+
+  .metric-card strong {
+    display: block;
+    font-size: 24px;
+    color: var(--navy);
+    line-height: 1.2;
+  }
+
+  .metric-card.primary strong { color: var(--blue-dark); }
+  .metric-card.correct strong { color: var(--success); }
+  .metric-card.incorrect strong { color: var(--danger); }
+  .metric-card.skipped strong { color: var(--warning); }
+
+  .metric-card span {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+  }
+
+  .section-block {
+    margin-bottom: 26px;
+  }
+
+  .section-block h3 {
+    margin: 0 0 12px;
+    font-size: 16px;
+    color: var(--navy);
+  }
+
+  .level-breakdown-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .lvl-stat-card {
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    padding: 14px 16px;
+    background: var(--white);
+  }
+
+  .lvl-stat-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+
+  .lvl-stat-top strong {
+    font-size: 15px;
+    color: var(--navy);
+  }
+
+  .status-pill {
+    font-size: 11px;
+    font-weight: 800;
+    padding: 3px 9px;
+    border-radius: 999px;
+  }
+
+  .status-pill.ok { background: var(--success-bg); color: var(--success); }
+  .status-pill.warn { background: var(--gold-soft); color: var(--warning); }
+  .status-pill.muted { background: var(--surface); color: var(--muted); border: 1px solid var(--line); }
+
+  .lvl-stat-details {
+    font-size: 13px;
+    color: #475569;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 14px;
+  }
+
+  .skill-row {
+    display: grid;
+    grid-template-columns: 1.3fr 1.2fr auto;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .skill-name {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--navy);
+  }
+
+  .skill-bar {
+    height: 8px;
+    background: var(--line);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+
+  .skill-bar-fill {
+    height: 100%;
+    background: var(--blue);
+    border-radius: 999px;
+  }
+
+  .skill-score {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--navy);
+    min-width: 96px;
+    text-align: right;
+  }
+
+  .insights-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-bottom: 22px;
+  }
+
+  .insight-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    padding: 16px;
+  }
+
+  .insight-card h4 {
+    margin: 0 0 8px;
+    font-size: 14px;
+    color: var(--navy);
+  }
+
+  .insight-card ul {
+    margin: 0;
+    padding-left: 18px;
+    font-size: 13px;
+    color: #334155;
+  }
+
+  .insight-card li + li {
+    margin-top: 5px;
+  }
+
+  .teacher-notice {
+    background: var(--gold-soft);
+    border: 1px solid var(--gold-border);
+    border-left: 4px solid var(--gold);
+    border-radius: var(--radius-md);
+    padding: 14px 16px;
+    font-size: 13px;
+    color: #5C4404;
+    margin-bottom: 22px;
+  }
+
+  .result-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .copy-feedback {
+    display: none;
+    margin-top: 10px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--success);
+  }
+
+  .copy-feedback.visible {
+    display: block;
+  }
+
+  .app-footer {
+    text-align: center;
+    padding: 16px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  @media (max-width: 720px) {
+    .level-hero, .result-hero-card, .insights-grid, .level-breakdown-grid {
+      grid-template-columns: 1fr;
+    }
+    .metrics-4 {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 600px) {
+    .main-stage { padding: 14px 12px 28px; }
+    .card, .question-card { padding: 20px 16px; border-radius: 14px; }
+    .features-grid, .form-grid {
+      grid-template-columns: 1fr;
+    }
+    .skill-row {
+      grid-template-columns: 1fr auto;
+    }
+    .skill-bar {
+      grid-column: 1 / -1;
+      order: 3;
+    }
+    .card-nav {
+      flex-wrap: wrap;
+    }
+    .card-nav .btn {
+      flex: 1;
+    }
+    .result-actions .btn {
+      width: 100%;
+    }
+  }
+
+  @media print {
+    body { background: #FFFFFF; }
+    .topbar {
+      position: static;
+      background: var(--navy) !important;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .result-hero-card {
+      background: var(--navy) !important;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .result-actions, .app-footer { display: none !important; }
+    .card { box-shadow: none; border: none; padding: 0; }
+  }
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">AD</div>
+        <div class="brand-text">
+          <div class="brand-name">ADMA English Center</div>
+          <div class="brand-sub">Adaptive Placement Assessment</div>
+        </div>
+      </div>
+      <span class="topbar-badge" id="topbar-badge">A1 – B2</span>
+    </div>
+  </header>
+
+  <main class="main-stage">
+    <!-- SCREEN 1: WELCOME & IDENTIFICATION -->
+    <section id="screen-intro" class="screen active" aria-labelledby="intro-title">
+      <div class="card">
+        <div class="intro-header">
+          <div class="kicker">AdMa English Center · Language Assessment</div>
+          <h1 class="title-lg" id="intro-title">English Placement Test (A1 – B2)</h1>
+          <p class="subtitle">
+            Este teste avalia Listening, Reading, Grammar, Vocabulary, Use of English, Writing e Speaking.
+            Responde sem ajuda externa para identificarmos o teu nível com precisão.
+          </p>
+        </div>
+
+        <div class="features-grid">
+          <div class="stat-box">
+            <div class="stat-label">Níveis Avaliados</div>
+            <div class="stat-value">A1 · A2 · B1 · B2</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Formato</div>
+            <div class="stat-value">1 Pergunta por Ecrã</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Sistema Adaptativo</div>
+            <div class="stat-value">Ajuste Automático</div>
+          </div>
+        </div>
+
+        <div class="info-banner">
+          <h3>Instruções Importantes</h3>
+          <ul>
+            <li>As perguntas avançam progressivamente do nível <strong>A1 (Beginner)</strong> até ao <strong>B2 (Upper-Intermediate)</strong>.</li>
+            <li>Se uma pergunta for demasiado difícil, podes escolher a opção <strong>"This is not my level"</strong>. Ela não conta como erro.</li>
+            <li>Ao seleccionar <strong>"This is not my level"</strong> 3 vezes no mesmo nível, o sistema passa para a etapa seguinte; se acontecer em 2 níveis consecutivos, o teste encerra automaticamente.</li>
+            <li>No final, concluirás com a tarefa de <strong>Writing</strong> e orientações de <strong>Speaking</strong> para validação do professor.</li>
+          </ul>
+        </div>
+
+        <div id="resume-banner" class="resume-banner">
+          <p><strong>Progresso guardado:</strong> Existe um teste em andamento (<span id="resume-info"></span>).</p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-gold" id="btn-resume">Continuar Teste</button>
+            <button type="button" class="btn btn-secondary" id="btn-discard">Novo Teste</button>
+          </div>
+        </div>
+
+        <form id="intro-form" novalidate>
+          <div class="form-grid">
+            <div class="field">
+              <label for="student-name">Nome completo <span class="req">*</span></label>
+              <input id="student-name" class="input" type="text" placeholder="O teu nome completo" autocomplete="name" required>
+              <div id="err-name" class="field-error">Preenche o teu nome completo antes de iniciar.</div>
+            </div>
+            <div class="field">
+              <label for="student-whatsapp">WhatsApp <span class="req">*</span></label>
+              <input id="student-whatsapp" class="input" type="tel" placeholder="+244 9XX XXX XXX" required>
+              <div id="err-whatsapp" class="field-error">Indica o teu número de WhatsApp antes de iniciar.</div>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-lg">START PLACEMENT TEST</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- SCREEN 2: LEVEL INTRODUCTION (WITH CUSTOM SVG ILLUSTRATION) -->
+    <section id="screen-level-intro" class="screen" aria-labelledby="lvl-intro-title">
+      <div class="card card-full">
+        <div class="level-hero">
+          <div>
+            <div class="level-pill-tag" id="lvl-intro-pill">LEVEL 1 OF 4 · A1</div>
+            <h1 class="title-lg" id="lvl-intro-title">A1 — Beginner</h1>
+            <p class="subtitle" id="lvl-intro-desc"></p>
+            <ul class="level-highlights" id="lvl-intro-points"></ul>
+          </div>
+          <div class="level-illustration-frame" id="lvl-intro-svg"></div>
+        </div>
+
+        <div class="card-nav">
+          <span style="font-size:13px;color:var(--muted);font-weight:600;" id="lvl-intro-count">9 questions in this level</span>
+          <button type="button" class="btn btn-primary" id="btn-start-level">
+            Iniciar Secção <span aria-hidden="true">&#8594;</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 3: SINGLE QUESTION CARD -->
+    <section id="screen-question" class="screen" aria-label="Placement question">
+      <div class="progress-panel">
+        <div class="progress-top">
+          <div class="progress-counter" id="q-progress-label">A1 · QUESTION 01 OF 09</div>
+          <div class="progress-meta">
+            <span class="skip-pill" id="q-skip-pill">"Not my level": 0 / 3</span>
+            <span class="progress-pct" id="q-progress-pct">0%</span>
+          </div>
+        </div>
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="q-progress-aria">
+          <div class="progress-fill" id="q-progress-fill"></div>
+        </div>
+      </div>
+
+      <article class="question-card" id="question-card">
+        <div>
+          <div class="q-header">
+            <div class="q-badges">
+              <span class="badge-level" id="q-badge-level">A1</span>
+              <span class="badge-skill" id="q-badge-skill">Listening</span>
+            </div>
+          </div>
+
+          <h2 class="q-prompt" id="q-prompt"></h2>
+          <div id="q-context-slot"></div>
+          <div class="options-list" id="q-options-slot"></div>
+        </div>
+
+        <div class="card-nav">
+          <button type="button" class="btn btn-secondary" id="btn-q-back">
+            <span aria-hidden="true">&#8592;</span> BACK
+          </button>
+          <button type="button" class="btn btn-primary" id="btn-q-next" disabled>
+            NEXT <span aria-hidden="true">&#8594;</span>
+          </button>
+        </div>
+      </article>
+    </section>
+
+    <!-- SCREEN 4: ADAPTIVE INTERRUPTION NOTICE -->
+    <section id="screen-adaptive-notice" class="screen" aria-label="Adaptive transition">
+      <div class="card card-full">
+        <div class="notice-box-center">
+          <div class="notice-icon" aria-hidden="true">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+              <path d="M2 17l10 5 10-5"/>
+              <path d="M2 12l10 5 10-5"/>
+            </svg>
+          </div>
+          <h2 id="adaptive-title">Nível Interrompido Automaticamente</h2>
+          <p id="adaptive-message"></p>
+          <button type="button" class="btn btn-primary" id="btn-adaptive-continue">Continuar</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 5: WRITING TASK -->
+    <section id="screen-writing" class="screen" aria-labelledby="writing-title">
+      <div class="card card-full">
+        <div>
+          <div class="kicker">Production Task · Writing</div>
+          <h1 class="title-lg" id="writing-title">Writing Task</h1>
+          <p class="subtitle" style="margin-bottom:16px;">
+            Escreve em inglês sem usar tradutor. Escolhe a tarefa mais adequada ao teu nível actual e responde abaixo (80 a 150 palavras recomendadas).
+          </p>
+
+          <div class="info-banner" style="margin-bottom:18px;">
+            <h3>Orientações de Escrita</h3>
+            <ul>
+              <li><strong>A1 / A2:</strong> Write about yourself, your daily routine, or a past experience.</li>
+              <li><strong>B1 / B2:</strong> Explain an opinion, describe a challenge, or discuss a topic with reasons and examples.</li>
+            </ul>
+          </div>
+
+          <div class="field">
+            <label for="writing-input">A tua resposta em inglês</label>
+            <textarea id="writing-input" class="textarea" placeholder="Write your answer here..."></textarea>
+            <div class="word-counter">
+              <span>Avaliação qualitativa pelo professor</span>
+              <span id="writing-wc">0 palavras</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-nav">
+          <button type="button" class="btn btn-ghost" id="btn-writing-skip">Pular Writing</button>
+          <button type="button" class="btn btn-primary" id="btn-writing-next">
+            Avançar para Speaking <span aria-hidden="true">&#8594;</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 6: SPEAKING TASK -->
+    <section id="screen-speaking" class="screen" aria-labelledby="speaking-title">
+      <div class="card card-full">
+        <div>
+          <div class="kicker">Oral Assessment · Speaking</div>
+          <h1 class="title-lg" id="speaking-title">Speaking Task</h1>
+          <p class="subtitle" style="margin-bottom:16px;">
+            Esta parte é realizada com um professor (presencialmente ou por chamada). Se estás a fazer o teste sozinho, podes deixar os campos em branco e concluir para ver o resultado.
+          </p>
+
+          <div class="speaking-list">
+            <strong style="font-size:14px;color:var(--navy);">Perguntas sugeridas para a entrevista oral:</strong>
+            <ol>
+              <li>Can you introduce yourself?</li>
+              <li>What do you usually do during the week?</li>
+              <li>Tell me about something interesting you did recently.</li>
+              <li>What are the advantages and disadvantages of studying online?</li>
+              <li>Do you think technology makes communication better? Why?</li>
+            </ol>
+          </div>
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="speaking-notes">Observações do professor (opcional)</label>
+              <textarea id="speaking-notes" class="textarea" style="min-height:110px;" placeholder="Fluency, pronunciation, vocabulary, interaction..."></textarea>
+            </div>
+            <div class="field">
+              <label for="evaluator-name">Nome do avaliador (opcional)</label>
+              <input id="evaluator-name" class="input" type="text" placeholder="Teacher's name">
+            </div>
+          </div>
+        </div>
+
+        <div class="card-nav">
+          <button type="button" class="btn btn-secondary" id="btn-speaking-back">
+            <span aria-hidden="true">&#8592;</span> Voltar ao Writing
+          </button>
+          <button type="button" class="btn btn-primary" id="btn-finish-test">
+            Concluir & Ver Resultado <span aria-hidden="true">&#10003;</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 7: FINAL VISUAL REPORT -->
+    <section id="screen-result" class="screen" aria-label="Placement Test Result">
+      <div class="card">
+        <div class="result-hero-card">
+          <div>
+            <div class="result-kicker">AdMa English Center · Nível Estimado</div>
+            <h1 class="result-level-title" id="res-level-title">A1 — Beginner</h1>
+            <p class="result-level-desc" id="res-level-desc"></p>
+            <div class="result-student-meta">
+              <span>Aluno: <strong id="res-student">-</strong></span>
+              <span>WhatsApp: <strong id="res-contact">-</strong></span>
+              <span id="res-teacher-wrap" style="display:none;">Avaliador: <strong id="res-teacher">-</strong></span>
+            </div>
+          </div>
+          <div class="result-svg-box" id="res-level-svg"></div>
+        </div>
+
+        <div class="metrics-4">
+          <div class="metric-card primary">
+            <strong id="res-accuracy">0%</strong>
+            <span>Aproveitamento (respondidas)</span>
+          </div>
+          <div class="metric-card correct">
+            <strong id="res-correct">0</strong>
+            <span>Respostas Corretas</span>
+          </div>
+          <div class="metric-card incorrect">
+            <strong id="res-incorrect">0</strong>
+            <span>Respostas Incorretas</span>
+          </div>
+          <div class="metric-card skipped">
+            <strong id="res-not-level">0</strong>
+            <span>"This is not my level"</span>
+          </div>
+        </div>
+
+        <div class="section-block">
+          <h3>Desempenho por Nível</h3>
+          <div class="level-breakdown-grid" id="res-levels-grid"></div>
+        </div>
+
+        <div class="section-block">
+          <h3>Desempenho por Competência</h3>
+          <div id="res-skills-list"></div>
+        </div>
+
+        <div class="insights-grid">
+          <div class="insight-card">
+            <h4>Capacidades Demonstradas</h4>
+            <ul id="res-strengths"></ul>
+          </div>
+          <div class="insight-card">
+            <h4>Competências a Melhorar</h4>
+            <ul id="res-improvements"></ul>
+          </div>
+        </div>
+
+        <div class="teacher-notice">
+          <strong>Nota importante:</strong> Este resultado é uma estimativa adaptativa baseada nas perguntas objectivas respondidas.
+          A classificação final (A1–B2) deve ser validada pelo professor considerando também <strong>Writing</strong> e <strong>Speaking</strong>.
+        </div>
+
+        <div class="result-actions">
+          <button type="button" class="btn btn-whatsapp" id="btn-send-whatsapp">Enviar resultado por WhatsApp</button>
+          <button type="button" class="btn btn-navy" id="btn-copy-result">Copiar resultado</button>
+          <button type="button" class="btn btn-secondary" id="btn-print-result">Imprimir / PDF</button>
+          <button type="button" class="btn btn-ghost" id="btn-restart-test">Fazer Novo Teste</button>
+        </div>
+        <div id="copy-feedback" class="copy-feedback">Resultado copiado para a área de transferência!</div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    &copy; AdMa English Center · Online English Placement Assessment
+  </footer>
+</div>
+
+<script>
+(() => {
+  "use strict";
+
+  const ADMA_WHATSAPP_NUMBER = "244940602764";
+  const STORAGE_KEY = "adma_placement_a1_b2_v2";
+  const NOT_MY_LEVEL = "__NOT_MY_LEVEL__";
+
+  /* ============================================================
+   * ILUSTRAÇÕES VETORIAIS (SVG) E METADADOS DOS 4 NÍVEIS
+   * ============================================================ */
+  const LEVEL_META = {
+    A1: {
+      order: 1,
+      code: "A1",
+      title: "A1 — Beginner",
+      short: "Beginner",
+      desc: "O aluno demonstra capacidade para compreender e utilizar expressões simples, apresentar-se, falar sobre informações pessoais e comunicar em situações muito básicas.",
+      introDesc: "Neste nível inicial vais responder a perguntas curtas do dia a dia: saudações, horas, locais simples e frases básicas.",
+      points: [
+        "Compreender expressões familiares e frases muito simples",
+        "Apresentar-se e responder sobre dados pessoais básicos",
+        "Identificar vocabulário quotidiano e tempos verbais elementares"
+      ],
+      svg: `<svg viewBox="0 0 340 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustração Nível A1 Beginner">
+        <rect width="340" height="200" rx="16" fill="#EBF4FF"/>
+        <circle cx="285" cy="42" r="24" fill="#E5B93F" opacity="0.9"/>
+        <rect x="26" y="138" width="288" height="36" rx="10" fill="#101B32"/>
+        <rect x="44" y="42" width="128" height="58" rx="12" fill="#FFFFFF" stroke="#087CF0" stroke-width="2.5"/>
+        <path d="M74 100 L64 116 L90 100 Z" fill="#FFFFFF" stroke="#087CF0" stroke-width="2"/>
+        <text x="108" y="69" text-anchor="middle" font-family="Arial,sans-serif" font-weight="800" font-size="16" fill="#101B32">HELLO!</text>
+        <text x="108" y="88" text-anchor="middle" font-family="Arial,sans-serif" font-weight="600" font-size="11" fill="#087CF0">My name is...</text>
+        <circle cx="88" cy="126" r="14" fill="#087CF0"/>
+        <circle cx="88" cy="122" r="5" fill="#FFFFFF"/>
+        <rect x="196" y="68" width="100" height="62" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+        <circle cx="246" cy="99" r="20" fill="#EBF4FF" stroke="#087CF0" stroke-width="2.5"/>
+        <path d="M246 87 V99 L254 104" stroke="#101B32" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+        <rect x="52" y="150" width="60" height="12" rx="6" fill="#E5B93F"/>
+        <rect x="124" y="150" width="150" height="12" rx="6" fill="#1E3A6D"/>
+      </svg>`
+    },
+    A2: {
+      order: 2,
+      code: "A2",
+      title: "A2 — Elementary",
+      short: "Elementary",
+      desc: "O aluno consegue compreender frases frequentes sobre rotinas, viagens, compras e experiências passadas simples, comunicando em situações rotineiras e directas.",
+      introDesc: "Aqui avaliamos a tua capacidade de lidar com situações do quotidiano: horários, deslocações, planos futuros e acontecimentos no passado.",
+      points: [
+        "Descrever rotinas, família, compras e experiências passadas",
+        "Compreender recados curtos, avisos e diálogos directos",
+        "Construir comparações e planos futuros simples"
+      ],
+      svg: `<svg viewBox="0 0 340 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustração Nível A2 Elementary">
+        <rect width="340" height="200" rx="16" fill="#EBF4FF"/>
+        <path d="M36 154 H304" stroke="#101B32" stroke-width="4" stroke-linecap="round"/>
+        <rect x="42" y="68" width="136" height="72" rx="12" fill="#087CF0"/>
+        <rect x="54" y="80" width="32" height="24" rx="4" fill="#FFFFFF"/>
+        <rect x="94" y="80" width="32" height="24" rx="4" fill="#FFFFFF"/>
+        <rect x="134" y="80" width="32" height="24" rx="4" fill="#E5B93F"/>
+        <circle cx="72" cy="144" r="13" fill="#101B32" stroke="#FFFFFF" stroke-width="3"/>
+        <circle cx="148" cy="144" r="13" fill="#101B32" stroke="#FFFFFF" stroke-width="3"/>
+        <rect x="202" y="42" width="102" height="96" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+        <rect x="202" y="42" width="102" height="26" rx="10" fill="#101B32"/>
+        <text x="253" y="59" text-anchor="middle" font-family="Arial,sans-serif" font-weight="800" font-size="11" fill="#E5B93F">WEEKEND PLAN</text>
+        <path d="M220 88 H286 M220 105 H272 M220 122 H260" stroke="#087CF0" stroke-width="4" stroke-linecap="round"/>
+      </svg>`
+    },
+    B1: {
+      order: 3,
+      code: "B1",
+      title: "B1 — Intermediate",
+      short: "Intermediate",
+      desc: "O aluno consegue lidar com a maioria das situações de trabalho, estudo ou viagem, compreender textos claros sobre temas familiares e justificar opiniões e planos.",
+      introDesc: "Neste nível entram situações de estudo e trabalho, textos mais completos, voz passiva, condicionais e tempos perfeitos.",
+      points: [
+        "Compreender ideias principais em relatórios e conversas de trabalho",
+        "Expressar opiniões, causas, consequências e condições",
+        "Relatar experiências contínuas e acontecimentos interligados"
+      ],
+      svg: `<svg viewBox="0 0 340 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustração Nível B1 Intermediate">
+        <rect width="340" height="200" rx="16" fill="#EBF4FF"/>
+        <rect x="34" y="34" width="174" height="114" rx="12" fill="#FFFFFF" stroke="#101B32" stroke-width="2.5"/>
+        <rect x="48" y="48" width="84" height="12" rx="6" fill="#087CF0"/>
+        <rect x="48" y="70" width="144" height="8" rx="4" fill="#CBD5E1"/>
+        <rect x="48" y="86" width="130" height="8" rx="4" fill="#CBD5E1"/>
+        <rect x="48" y="102" width="110" height="8" rx="4" fill="#CBD5E1"/>
+        <rect x="48" y="120" width="60" height="16" rx="8" fill="#E5B93F"/>
+        <rect x="226" y="54" width="82" height="94" rx="12" fill="#101B32"/>
+        <circle cx="267" cy="86" r="18" fill="#087CF0"/>
+        <path d="M244 128 C244 114, 290 114, 290 128" fill="#E5B93F"/>
+        <rect x="34" y="160" width="274" height="12" rx="6" fill="#CBD5E1"/>
+      </svg>`
+    },
+    B2: {
+      order: 4,
+      code: "B2",
+      title: "B2 — Upper-Intermediate",
+      short: "Upper-Intermediate",
+      desc: "O aluno compreende textos complexos e argumentos abstractos, identifica nuances de opinião e comunica com fluência e precisão em contextos académicos e profissionais.",
+      introDesc: "O nível final desafia a tua interpretação crítica, inferência de atitude, inversões formais e vocabulário avançado de precisão.",
+      points: [
+        "Analisar argumentos complexos e identificar pontos de vista implícitos",
+        "Utilizar estruturas gramaticais avançadas com naturalidade",
+        "Escolher vocabulário preciso em contextos formais e profissionais"
+      ],
+      svg: `<svg viewBox="0 0 340 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustração Nível B2 Upper-Intermediate">
+        <rect width="340" height="200" rx="16" fill="#EBF4FF"/>
+        <rect x="32" y="34" width="276" height="132" rx="14" fill="#101B32"/>
+        <rect x="50" y="52" width="124" height="96" rx="10" fill="#19294A" stroke="#087CF0" stroke-width="1.5"/>
+        <rect x="66" y="108" width="18" height="26" rx="4" fill="#087CF0"/>
+        <rect x="94" y="90" width="18" height="44" rx="4" fill="#087CF0"/>
+        <rect x="122" y="70" width="18" height="64" rx="4" fill="#E5B93F"/>
+        <circle cx="238" cy="86" r="30" fill="none" stroke="#087CF0" stroke-width="3"/>
+        <ellipse cx="238" cy="86" rx="14" ry="30" fill="none" stroke="#E5B93F" stroke-width="2"/>
+        <line x1="208" y1="86" x2="268" y2="86" stroke="#CBD5E1" stroke-width="2"/>
+        <rect x="196" y="130" width="84" height="12" rx="6" fill="#E5B93F"/>
+      </svg>`
+    }
+  };
+
+  /* ============================================================
+   * TODAS AS 36 QUESTÕES OBJECTIVAS ORIGINAIS (A1 -> B2)
+   * ============================================================ */
+  const QUESTIONS = [
+    // A1 (0..8)
+    { level: "A1", skill: "Listening", kind: "audio", audio: "Hello, my name is Anna. I am twenty years old. I live in London and I work in a café.", q: "Where does Anna work?", o: ["In a school", "In a café", "In a hospital", "In a shop"], a: 1 },
+    { level: "A1", skill: "Listening", kind: "audio", audio: "The train to Oxford leaves at nine fifteen from platform three.", q: "What time does the train leave?", o: ["9:05", "9:30", "9:15", "8:15"], a: 2 },
+    { level: "A1", skill: "Reading", passage: "Hi! I'm Daniel. I'm from Brazil, but I live in Luanda. I speak Portuguese and a little English. I am a student.", q: "Where is Daniel from?", o: ["Angola", "Portugal", "Brazil", "England"], a: 2 },
+    { level: "A1", skill: "Reading", passage: "NOTICE: The library opens at 8:00 a.m. and closes at 5:00 p.m. It is closed on Sundays.", q: "When is the library closed?", o: ["Monday", "Wednesday", "Friday", "Sunday"], a: 3 },
+    { level: "A1", skill: "Grammar", q: "My sister _____ a teacher.", o: ["am", "are", "is", "be"], a: 2 },
+    { level: "A1", skill: "Grammar", q: "They _____ football every Saturday.", o: ["plays", "play", "playing", "is play"], a: 1 },
+    { level: "A1", skill: "Vocabulary", q: "Choose the opposite of “cheap”.", o: ["Expensive", "Small", "Easy", "Early"], a: 0 },
+    { level: "A1", skill: "Vocabulary", q: "You use a _____ to tell the time.", o: ["plate", "clock", "pillow", "key"], a: 1 },
+    { level: "A1", skill: "Use of English", q: "Choose the correct sentence.", o: ["She have two brothers.", "She has two brothers.", "She having two brothers.", "She is have two brothers."], a: 1 },
+
+    // A2 (9..17)
+    { level: "A2", skill: "Listening", kind: "audio", audio: "Hi, Mark. I'm calling because I can't meet you at six. My bus is late, so I'll arrive at about half past six. Can we meet outside the cinema?", q: "What time will Mark's friend arrive?", o: ["6:00", "6:15", "6:30", "7:00"], a: 2 },
+    { level: "A2", skill: "Listening", kind: "audio", audio: "Good morning. Today's museum tour starts at ten. Please leave your bags at reception. Photography is allowed, but flash photography is not.", q: "What are visitors asked not to use?", o: ["Their phones", "Flash photography", "The reception", "Their bags"], a: 1 },
+    { level: "A2", skill: "Reading", passage: "Last weekend, Maria visited her grandparents in the countryside. She travelled by bus and stayed for two nights. On Saturday, they cooked lunch together and walked near the river.", q: "How did Maria travel?", o: ["By train", "By car", "By bus", "By plane"], a: 2 },
+    { level: "A2", skill: "Reading", passage: "Dear Alex, Thanks for inviting me to your birthday dinner. I'd love to come, but I have an English class until 7 p.m. I can meet you at the restaurant at 7:30. Best, Peter.", q: "Why can't Peter arrive earlier?", o: ["He is working", "He has an English class", "He is travelling", "He is ill"], a: 1 },
+    { level: "A2", skill: "Grammar", q: "We _____ to the beach last Sunday.", o: ["go", "gone", "went", "going"], a: 2 },
+    { level: "A2", skill: "Grammar", q: "There isn't _____ milk in the fridge.", o: ["many", "some", "a few", "much"], a: 3 },
+    { level: "A2", skill: "Vocabulary", q: "If you feel exhausted, you are very _____.", o: ["tired", "hungry", "angry", "surprised"], a: 0 },
+    { level: "A2", skill: "Vocabulary", q: "A person who serves food in a restaurant is a _____.", o: ["pilot", "waiter", "lawyer", "cashier"], a: 1 },
+    { level: "A2", skill: "Use of English", q: "Choose the best way to complete: “If it rains tomorrow, we _____ at home.”", o: ["stay", "stayed", "will stay", "would stayed"], a: 2 },
+
+    // B1 (18..26)
+    { level: "B1", skill: "Listening", kind: "audio", audio: "I used to commute by car, but last year I started taking the train. It takes a little longer, but I can read on the way and I spend much less money on fuel and parking.", q: "Why does the speaker prefer the train?", o: ["It is always faster", "It is cheaper and allows time to read", "It is more comfortable than home", "It avoids all delays"], a: 1 },
+    { level: "B1", skill: "Listening", kind: "audio", audio: "The manager said the presentation had been moved from Tuesday to Thursday because the research team needed two more days to check the figures. Everyone should send their slides by Wednesday afternoon.", q: "Why was the presentation moved?", o: ["The manager was absent", "The room was unavailable", "The figures needed checking", "The slides were already finished"], a: 2 },
+    { level: "B1", skill: "Reading", passage: "Many companies now allow employees to work remotely for part of the week. Supporters say this reduces commuting time and gives people more flexibility. However, some employees miss informal conversations with colleagues, and new staff may find it harder to learn from others.", q: "What difficulty for new employees is mentioned?", o: ["They have too many meetings", "They may find learning from colleagues harder", "They must move to another city", "They have less work to do"], a: 1 },
+    { level: "B1", skill: "Reading", passage: "When the town introduced a bike-sharing scheme, the number of short car journeys fell slightly. The scheme was not a complete solution to traffic, but local officials said it was a useful first step. They plan to add safer cycle lanes next year.", q: "How do local officials view the scheme?", o: ["As a complete solution", "As a failure", "As a useful beginning", "As too expensive to continue"], a: 2 },
+    { level: "B1", skill: "Grammar", q: "I _____ this book for two weeks, but I haven't finished it yet.", o: ["read", "am reading", "have been reading", "was reading"], a: 2 },
+    { level: "B1", skill: "Grammar", q: "If I _____ more free time, I would learn another language.", o: ["have", "had", "will have", "would have"], a: 1 },
+    { level: "B1", skill: "Vocabulary", q: "The meeting was _____ because the director was ill.", o: ["put off", "put out", "put up", "put away"], a: 0 },
+    { level: "B1", skill: "Vocabulary", q: "The word “reliable” is closest in meaning to _____.", o: ["expensive", "dependable", "complicated", "temporary"], a: 1 },
+    { level: "B1", skill: "Use of English", q: "Choose the correct passive sentence: “They built the bridge in 1990.”", o: ["The bridge built in 1990.", "The bridge was built in 1990.", "The bridge is building in 1990.", "The bridge has build in 1990."], a: 1 },
+
+    // B2 (27..35)
+    { level: "B2", skill: "Listening", kind: "audio", audio: "Although the proposal initially attracted considerable enthusiasm, several board members questioned whether the projected savings were realistic. The team has therefore been asked to revise its estimates before a final decision is made.", q: "What is the main reason the proposal has not been approved?", o: ["The team has not presented it", "The projected savings have been questioned", "The board has rejected every proposal", "The project has already exceeded its budget"], a: 1 },
+    { level: "B2", skill: "Listening", kind: "audio", audio: "I wouldn't say the new policy has been entirely unsuccessful. It has improved response times, certainly, but it has also created extra pressure on staff. Whether the benefits outweigh the drawbacks remains to be seen.", q: "What is the speaker's attitude towards the policy?", o: ["Completely positive", "Strongly opposed", "Balanced and uncertain", "Indifferent"], a: 2 },
+    { level: "B2", skill: "Reading", passage: "The rapid expansion of digital services is often presented as an unquestionable improvement. Yet convenience can conceal costs: people without reliable internet access may be excluded, while organisations become increasingly dependent on systems they do not fully control. Progress, therefore, should be measured not only by efficiency but also by accessibility and resilience.", q: "What is the writer's central argument?", o: ["Digital services should be abandoned", "Efficiency is the only useful measure of progress", "Digital progress should also consider inclusion and resilience", "Internet access is no longer important"], a: 2 },
+    { level: "B2", skill: "Reading", passage: "Some researchers argue that creativity benefits from constraints. A limited budget or a strict deadline can force a team to prioritise and explore alternatives. However, constraints become counterproductive when they leave no room for experimentation or when the goals themselves are unclear.", q: "According to the passage, when do constraints become harmful?", o: ["When they encourage prioritisation", "When they create clear goals", "When they prevent experimentation or clarity", "When a team explores alternatives"], a: 2 },
+    { level: "B2", skill: "Grammar", q: "By the time we arrived, the conference _____ already _____.", o: ["has / started", "had / started", "was / starting", "would / start"], a: 1 },
+    { level: "B2", skill: "Grammar", q: "Were the company _____ its prices, it might attract more customers.", o: ["reduce", "reduced", "to reduce", "reducing"], a: 2 },
+    { level: "B2", skill: "Vocabulary", q: "Choose the best word: “The evidence was not strong enough to _____ the claim.”", o: ["substantiate", "withdraw", "overlook", "postpone"], a: 0 },
+    { level: "B2", skill: "Vocabulary", q: "The phrase “to come up with a solution” means to _____.", o: ["avoid a problem", "invent or think of an answer", "criticise an idea", "accept a decision"], a: 1 },
+    { level: "B2", skill: "Use of English", q: "Choose the sentence with the closest meaning: “Despite being exhausted, she continued working.”", o: ["Although she was exhausted, she continued working.", "Because she was exhausted, she stopped working.", "She continued working so that she could become exhausted.", "She was exhausted unless she continued working."], a: 0 }
+  ];
+
+  const LEVEL_ORDER = ["A1", "A2", "B1", "B2"];
+  const SKILLS_LIST = ["Listening", "Reading", "Grammar", "Vocabulary", "Use of English"];
+
+  /* ============================================================
+   * ESTADO DO TESTE ADAPTATIVO
+   * ============================================================ */
+  let state = {
+    phase: "intro", // "intro" | "level_intro" | "question" | "adaptive_notice" | "writing" | "speaking" | "result"
+    studentName: "",
+    studentWhatsapp: "",
+    currentLevelIdx: 0, // 0..3
+    questionOffsetInLevel: 0, // 0..8
+    answers: {}, // { [globalQuestionIdx]: number (0..3) | "__NOT_MY_LEVEL__" }
+    interruptedLevels: {}, // { A1: bool, A2: bool, ... }
+    consecutiveInterrupted: 0,
+    terminatedEarly: false,
+    terminationReason: "",
+    writingText: "",
+    speakingNotes: "",
+    evaluatorName: "",
+    playCounts: {}
+  };
+
+  let currentUtterance = null;
+  let isAudioPlaying = false;
+  let lastGeneratedReport = "";
+
+  const el = {
+    topbarBadge: document.getElementById("topbar-badge"),
+    screens: {
+      intro: document.getElementById("screen-intro"),
+      level_intro: document.getElementById("screen-level-intro"),
+      question: document.getElementById("screen-question"),
+      adaptive_notice: document.getElementById("screen-adaptive-notice"),
+      writing: document.getElementById("screen-writing"),
+      speaking: document.getElementById("screen-speaking"),
+      result: document.getElementById("screen-result")
+    },
+    introForm: document.getElementById("intro-form"),
+    studentName: document.getElementById("student-name"),
+    studentWhatsapp: document.getElementById("student-whatsapp"),
+    errName: document.getElementById("err-name"),
+    errWhatsapp: document.getElementById("err-whatsapp"),
+    resumeBanner: document.getElementById("resume-banner"),
+    resumeInfo: document.getElementById("resume-info"),
+    btnResume: document.getElementById("btn-resume"),
+    btnDiscard: document.getElementById("btn-discard"),
+
+    lvlIntroPill: document.getElementById("lvl-intro-pill"),
+    lvlIntroTitle: document.getElementById("lvl-intro-title"),
+    lvlIntroDesc: document.getElementById("lvl-intro-desc"),
+    lvlIntroPoints: document.getElementById("lvl-intro-points"),
+    lvlIntroSvg: document.getElementById("lvl-intro-svg"),
+    lvlIntroCount: document.getElementById("lvl-intro-count"),
+    btnStartLevel: document.getElementById("btn-start-level"),
+
+    qProgressLabel: document.getElementById("q-progress-label"),
+    qSkipPill: document.getElementById("q-skip-pill"),
+    qProgressPct: document.getElementById("q-progress-pct"),
+    qProgressAria: document.getElementById("q-progress-aria"),
+    qProgressFill: document.getElementById("q-progress-fill"),
+    questionCard: document.getElementById("question-card"),
+    qBadgeLevel: document.getElementById("q-badge-level"),
+    qBadgeSkill: document.getElementById("q-badge-skill"),
+    qPrompt: document.getElementById("q-prompt"),
+    qContextSlot: document.getElementById("q-context-slot"),
+    qOptionsSlot: document.getElementById("q-options-slot"),
+    btnQBack: document.getElementById("btn-q-back"),
+    btnQNext: document.getElementById("btn-q-next"),
+
+    adaptiveTitle: document.getElementById("adaptive-title"),
+    adaptiveMessage: document.getElementById("adaptive-message"),
+    btnAdaptiveContinue: document.getElementById("btn-adaptive-continue"),
+
+    writingInput: document.getElementById("writing-input"),
+    writingWc: document.getElementById("writing-wc"),
+    btnWritingSkip: document.getElementById("btn-writing-skip"),
+    btnWritingNext: document.getElementById("btn-writing-next"),
+
+    speakingNotes: document.getElementById("speaking-notes"),
+    evaluatorName: document.getElementById("evaluator-name"),
+    btnSpeakingBack: document.getElementById("btn-speaking-back"),
+    btnFinishTest: document.getElementById("btn-finish-test"),
+
+    resLevelTitle: document.getElementById("res-level-title"),
+    resLevelDesc: document.getElementById("res-level-desc"),
+    resStudent: document.getElementById("res-student"),
+    resContact: document.getElementById("res-contact"),
+    resTeacherWrap: document.getElementById("res-teacher-wrap"),
+    resTeacher: document.getElementById("res-teacher"),
+    resLevelSvg: document.getElementById("res-level-svg"),
+    resAccuracy: document.getElementById("res-accuracy"),
+    resCorrect: document.getElementById("res-correct"),
+    resIncorrect: document.getElementById("res-incorrect"),
+    resNotLevel: document.getElementById("res-not-level"),
+    resLevelsGrid: document.getElementById("res-levels-grid"),
+    resSkillsList: document.getElementById("res-skills-list"),
+    resStrengths: document.getElementById("res-strengths"),
+    resImprovements: document.getElementById("res-improvements"),
+    btnSendWhatsapp: document.getElementById("btn-send-whatsapp"),
+    btnCopyResult: document.getElementById("btn-copy-result"),
+    btnPrintResult: document.getElementById("btn-print-result"),
+    btnRestartTest: document.getElementById("btn-restart-test"),
+    copyFeedback: document.getElementById("copy-feedback")
+  };
+
+  /* ============================================================
+   * HELPERS
+   * ============================================================ */
+  function escapeHtml(str) {
+    return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
+
+  function pad2(n) { return String(n).padStart(2, "0"); }
+
+  function saveState() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
+  }
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return null;
+      const parsed = JSON.parse(raw);
+      if (parsed && typeof parsed === "object" && parsed.studentName) return parsed;
+    } catch (_) {}
+    return null;
+  }
+
+  function clearState() {
+    try { localStorage.removeItem(STORAGE_KEY); } catch (_) {}
+  }
+
+  function switchScreen(phase) {
+    state.phase = phase;
+    saveState();
+    Object.entries(el.screens).forEach(([key, node]) => {
+      node.classList.toggle("active", key === phase);
+    });
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function stopAudio() {
+    if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+    isAudioPlaying = false;
+    currentUtterance = null;
+  }
+
+  function getLevelIndices(levelCode) {
+    const indices = [];
+    QUESTIONS.forEach((q, idx) => {
+      if (q.level === levelCode) indices.push(idx);
+    });
+    return indices;
+  }
+
+  function getNotMyLevelCount(levelCode) {
+    const indices = getLevelIndices(levelCode);
+    return indices.reduce((acc, idx) => acc + (state.answers[idx] === NOT_MY_LEVEL ? 1 : 0), 0);
+  }
+
+  /* ============================================================
+   * AUDIO CONTROLLER
+   * ============================================================ */
+  function playAudio(text, globalIdx, btn, info) {
+    if (!("speechSynthesis" in window)) {
+      alert("Este navegador não suporta reprodução de voz.");
+      return;
+    }
+    if (isAudioPlaying) {
+      stopAudio();
+      updateAudioUI(btn, info, globalIdx, false);
+      return;
+    }
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = "en-US";
+    u.rate = 0.88;
+    const voices = window.speechSynthesis.getVoices();
+    const enUs = voices.find(v => v.lang === "en-US") || voices.find(v => v.lang && v.lang.startsWith("en"));
+    if (enUs) u.voice = enUs;
+
+    currentUtterance = u;
+    isAudioPlaying = true;
+    state.playCounts[globalIdx] = (state.playCounts[globalIdx] || 0) + 1;
+    saveState();
+    updateAudioUI(btn, info, globalIdx, true);
+
+    u.onend = () => { isAudioPlaying = false; currentUtterance = null; updateAudioUI(btn, info, globalIdx, false); };
+    u.onerror = () => { isAudioPlaying = false; currentUtterance = null; updateAudioUI(btn, info, globalIdx, false); };
+    window.speechSynthesis.speak(u);
+  }
+
+  function updateAudioUI(btn, info, idx, playing) {
+    if (!btn || !info) return;
+    const plays = state.playCounts[idx] || 0;
+    if (playing) {
+      btn.classList.add("playing");
+      btn.innerHTML = "&#9632; STOP AUDIO";
+      info.innerHTML = `<strong>Playing audio (US English)...</strong> Listen carefully before choosing an answer.`;
+    } else {
+      btn.classList.remove("playing");
+      btn.innerHTML = plays > 0 ? "&#9654; REPLAY AUDIO" : "&#9654; PLAY AUDIO";
+      info.innerHTML = `<strong>English (US) Audio</strong> ${plays > 0 ? `Played ${plays}x. You can listen again.` : "Press Play to listen carefully."}`;
+    }
+  }
+
+  /* ============================================================
+   * RENDERIZAÇÃO: LEVEL INTRO & QUESTION
+   * ============================================================ */
+  function showLevelIntro(levelIdx) {
+    stopAudio();
+    state.currentLevelIdx = levelIdx;
+    state.questionOffsetInLevel = 0;
+    const code = LEVEL_ORDER[levelIdx];
+    const meta = LEVEL_META[code];
+    const indices = getLevelIndices(code);
+
+    el.topbarBadge.textContent = `${code} · ${meta.short}`;
+    el.lvlIntroPill.textContent = `LEVEL ${meta.order} OF 4 · ${code}`;
+    el.lvlIntroTitle.textContent = meta.title;
+    el.lvlIntroDesc.textContent = meta.introDesc;
+    el.lvlIntroPoints.innerHTML = meta.points.map(p => `<li>${escapeHtml(p)}</li>`).join("");
+    el.lvlIntroSvg.innerHTML = meta.svg;
+    el.lvlIntroCount.textContent = `${indices.length} perguntas neste nível`;
+    el.btnStartLevel.innerHTML = `Iniciar Nível ${code} <span aria-hidden="true">&#8594;</span>`;
+
+    switchScreen("level_intro");
+  }
+
+  function renderCurrentQuestion() {
+    stopAudio();
+    const code = LEVEL_ORDER[state.currentLevelIdx];
+    const indices = getLevelIndices(code);
+    const offset = state.questionOffsetInLevel;
+    const globalIdx = indices[offset];
+    const q = QUESTIONS[globalIdx];
+
+    // Progresso global aproximado considerando posição atual
+    const overallPct = Math.round(((globalIdx + 1) / QUESTIONS.length) * 100);
+    const skipsInLevel = getNotMyLevelCount(code);
+
+    el.topbarBadge.textContent = `${code} · ${LEVEL_META[code].short}`;
+    el.qProgressLabel.textContent = `${code} · QUESTION ${pad2(offset + 1)} OF ${pad2(indices.length)}`;
+    el.qSkipPill.textContent = `"This is not my level" (${code}): ${skipsInLevel} / 3`;
+    el.qProgressPct.textContent = `${overallPct}%`;
+    el.qProgressFill.style.width = `${overallPct}%`;
+    el.qProgressAria.setAttribute("aria-valuenow", String(overallPct));
+
+    // Re-animar cartão
+    el.questionCard.style.animation = "none";
+    void el.questionCard.offsetWidth;
+    el.questionCard.style.animation = "";
+
+    el.qBadgeLevel.textContent = q.level;
+    el.qBadgeSkill.textContent = q.skill;
+    el.qPrompt.textContent = q.q;
+
+    // Contexto (Passage / Audio)
+    el.qContextSlot.innerHTML = "";
+    if (q.passage) {
+      const div = document.createElement("div");
+      div.className = "passage-box";
+      div.textContent = q.passage;
+      el.qContextSlot.appendChild(div);
+    }
+    if (q.kind === "audio") {
+      const box = document.createElement("div");
+      box.className = "audio-box";
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "btn btn-audio";
+      const info = document.createElement("div");
+      info.className = "audio-info";
+      updateAudioUI(btn, info, globalIdx, false);
+      btn.addEventListener("click", () => playAudio(q.audio, globalIdx, btn, info));
+      box.appendChild(btn);
+      box.appendChild(info);
+      el.qContextSlot.appendChild(box);
+    }
+
+    // Opções A..D + "This is not my level"
+    el.qOptionsSlot.innerHTML = "";
+    const saved = state.answers[globalIdx];
+
+    q.o.forEach((optText, optIdx) => {
+      const letter = String.fromCharCode(65 + optIdx);
+      const isSelected = saved === optIdx;
+      const label = document.createElement("label");
+      label.className = `option-item${isSelected ? " selected" : ""}`;
+
+      const input = document.createElement("input");
+      input.type = "radio";
+      input.name = `q_${globalIdx}`;
+      input.value = String(optIdx);
+      input.checked = isSelected;
+
+      input.addEventListener("change", () => {
+        state.answers[globalIdx] = optIdx;
+        saveState();
+        refreshOptionSelectionUI(label, code);
+      });
+
+      const badge = document.createElement("span");
+      badge.className = "option-letter";
+      badge.textContent = letter;
+
+      const text = document.createElement("span");
+      text.className = "option-text";
+      text.textContent = optText;
+
+      label.appendChild(input);
+      label.appendChild(badge);
+      label.appendChild(text);
+      el.qOptionsSlot.appendChild(label);
+    });
+
+    // Separador + Opção "This is not my level"
+    const divider = document.createElement("div");
+    divider.className = "option-divider";
+    divider.textContent = "ou se estiver acima do teu nível";
+    el.qOptionsSlot.appendChild(divider);
+
+    const isSkipSelected = saved === NOT_MY_LEVEL;
+    const skipLabel = document.createElement("label");
+    skipLabel.className = `option-item not-my-level${isSkipSelected ? " selected" : ""}`;
+
+    const skipInput = document.createElement("input");
+    skipInput.type = "radio";
+    skipInput.name = `q_${globalIdx}`;
+    skipInput.value = NOT_MY_LEVEL;
+    skipInput.checked = isSkipSelected;
+
+    skipInput.addEventListener("change", () => {
+      state.answers[globalIdx] = NOT_MY_LEVEL;
+      saveState();
+      refreshOptionSelectionUI(skipLabel, code);
+    });
+
+    const skipIcon = document.createElement("span");
+    skipIcon.className = "option-letter";
+    skipIcon.textContent = "?";
+
+    const skipText = document.createElement("span");
+    skipText.className = "option-text";
+    skipText.textContent = "This is not my level";
+
+    skipLabel.appendChild(skipInput);
+    skipLabel.appendChild(skipIcon);
+    skipLabel.appendChild(skipText);
+    el.qOptionsSlot.appendChild(skipLabel);
+
+    el.btnQBack.disabled = offset === 0;
+    const hasAnswer = saved !== undefined && saved !== null;
+    el.btnQNext.disabled = !hasAnswer;
+  }
+
+  function refreshOptionSelectionUI(activeLabel, levelCode) {
+    el.qOptionsSlot.querySelectorAll(".option-item").forEach(item => item.classList.remove("selected"));
+    activeLabel.classList.add("selected");
+    el.btnQNext.disabled = false;
+    el.qSkipPill.textContent = `"This is not my level" (${levelCode}): ${getNotMyLevelCount(levelCode)} / 3`;
+  }
+
+  /* ============================================================
+   * LÓGICA ADAPTATIVA DE PROGRESSÃO E ENCERRAMENTO
+   * ============================================================ */
+  function handleNextQuestion() {
+    stopAudio();
+    const levelCode = LEVEL_ORDER[state.currentLevelIdx];
+    const indices = getLevelIndices(levelCode);
+    const skips = getNotMyLevelCount(levelCode);
+
+    // 1. Verifica regra das 3 selecções de "This is not my level" no nível actual
+    if (skips >= 3) {
+      state.interruptedLevels[levelCode] = true;
+      state.consecutiveInterrupted += 1;
+
+      // Verifica regra de encerramento (2 níveis consecutivos ou limite no B2)
+      if (state.consecutiveInterrupted >= 2) {
+        state.terminatedEarly = true;
+        state.terminationReason = `Atingiste 3 selecções de "This is not my level" em dois níveis consecutivos (${LEVEL_ORDER[state.currentLevelIdx - 1]} e ${levelCode}).`;
+        showAdaptiveNotice(
+          "Teste Adaptativo Concluído",
+          `${state.terminationReason} As perguntas dos níveis seguintes não serão apresentadas. Vamos agora para a etapa final de Writing e Speaking.`,
+          () => showWritingScreen()
+        );
+        return;
+      }
+
+      if (state.currentLevelIdx >= LEVEL_ORDER.length - 1) {
+        // Atingiu limite no B2 -> termina secção objectiva
+        showAdaptiveNotice(
+          `Nível ${levelCode} Interrompido`,
+          `Seleccionaste "This is not my level" 3 vezes no nível ${levelCode}. As restantes questões deste nível foram ignoradas. Vamos avançar para a tarefa de Writing.`,
+          () => showWritingScreen()
+        );
+        return;
+      }
+
+      // Avança automaticamente para o nível seguinte (após aviso claro)
+      const nextIdx = state.currentLevelIdx + 1;
+      const nextCode = LEVEL_ORDER[nextIdx];
+      showAdaptiveNotice(
+        `Nível ${levelCode} Interrompido`,
+        `Seleccionaste "This is not my level" 3 vezes no nível ${levelCode}. As perguntas restantes deste nível foram ignoradas para ajustar o teste. Vamos avançar para o nível ${nextCode}.`,
+        () => showLevelIntro(nextIdx)
+      );
+      return;
+    }
+
+    // 2. Continua no mesmo nível ou conclui o nível normalmente
+    if (state.questionOffsetInLevel < indices.length - 1) {
+      state.questionOffsetInLevel++;
+      saveState();
+      renderCurrentQuestion();
+    } else {
+      // Nível concluído sem atingir 3 skips -> reseta contador consecutivo!
+      state.interruptedLevels[levelCode] = false;
+      state.consecutiveInterrupted = 0;
+
+      if (state.currentLevelIdx < LEVEL_ORDER.length - 1) {
+        showLevelIntro(state.currentLevelIdx + 1);
+      } else {
+        showWritingScreen();
+      }
+    }
+  }
+
+  let adaptiveContinueCallback = null;
+  function showAdaptiveNotice(title, message, onContinue) {
+    el.adaptiveTitle.textContent = title;
+    el.adaptiveMessage.textContent = message;
+    adaptiveContinueCallback = onContinue;
+    switchScreen("adaptive_notice");
+  }
+
+  function showWritingScreen() {
+    el.topbarBadge.textContent = "Writing Task";
+    el.writingInput.value = state.writingText || "";
+    updateWritingWordCount();
+    switchScreen("writing");
+  }
+
+  function updateWritingWordCount() {
+    const t = el.writingInput.value.trim();
+    const wc = t ? t.split(/\s+/).length : 0;
+    el.writingWc.textContent = `${wc} palavra${wc === 1 ? "" : "s"}`;
+  }
+
+  function showSpeakingScreen() {
+    el.topbarBadge.textContent = "Speaking Task";
+    el.speakingNotes.value = state.speakingNotes || "";
+    el.evaluatorName.value = state.evaluatorName || "";
+    switchScreen("speaking");
+  }
+
+  /* ============================================================
+   * CÁLCULO ADAPTATIVO DO NÍVEL ESTIMADO E RELATÓRIO FINAL
+   * ============================================================ */
+  function evaluatePlacement() {
+    const levelStats = {};
+    const skillStats = {};
+    SKILLS_LIST.forEach(s => {
+      skillStats[s] = { skill: s, correct: 0, incorrect: 0, notMyLevel: 0, attempted: 0, reached: 0 };
+    });
+
+    let totalCorrect = 0;
+    let totalIncorrect = 0;
+    let totalNotMyLevel = 0;
+    let totalAttempted = 0;
+
+    LEVEL_ORDER.forEach(code => {
+      const indices = getLevelIndices(code);
+      let correct = 0;
+      let incorrect = 0;
+      let notMyLevel = 0;
+      let reached = 0;
+
+      indices.forEach(idx => {
+        const ans = state.answers[idx];
+        const q = QUESTIONS[idx];
+        if (ans === undefined || ans === null) return; // Ignorada por interrupção ou não alcançada
+        reached++;
+        skillStats[q.skill].reached++;
+
+        if (ans === NOT_MY_LEVEL) {
+          notMyLevel++;
+          totalNotMyLevel++;
+          skillStats[q.skill].notMyLevel++;
+        } else {
+          totalAttempted++;
+          skillStats[q.skill].attempted++;
+          if (Number(ans) === q.a) {
+            correct++;
+            totalCorrect++;
+            skillStats[q.skill].correct++;
+          } else {
+            incorrect++;
+            totalIncorrect++;
+            skillStats[q.skill].incorrect++;
+          }
+        }
+      });
+
+      const attempted = correct + incorrect;
+      const interrupted = Boolean(state.interruptedLevels[code]) || notMyLevel >= 3;
+      const accuracyOnAttempted = attempted > 0 ? Math.round((correct / attempted) * 100) : 0;
+
+      // Critério pedagógico de domínio do nível (considerando acertos totais do nível, precisão e não-interrupção)
+      // Para demonstrar domínio suficiente: não interrompido, >= 55% do nível (5/9 em A1; 6/9 em A2/B1/B2) e precisão >= 60% nas respondidas
+      const requiredCorrect = code === "A1" ? 5 : 6;
+      const demonstrated = !interrupted && reached > 0 && correct >= requiredCorrect && accuracyOnAttempted >= 60;
+
+      levelStats[code] = {
+        code,
+        total: indices.length,
+        reached,
+        correct,
+        incorrect,
+        notMyLevel,
+        attempted,
+        interrupted,
+        accuracyOnAttempted,
+        demonstrated
+      };
+    });
+
+    // Determinar o nível estimado considerando a progressão real por nível (sem saltar um nível não demonstrado!)
+    let estimatedCode = "A1";
+    if (levelStats.A1.demonstrated) {
+      estimatedCode = "A1";
+      if (levelStats.A2.demonstrated) {
+        estimatedCode = "A2";
+        if (levelStats.B1.demonstrated) {
+          estimatedCode = "B1";
+          if (levelStats.B2.demonstrated) {
+            estimatedCode = "B2";
+          }
+        }
+      }
+    } else if (levelStats.A2.demonstrated && !levelStats.A1.interrupted) {
+      // Pequena margem de recuperação caso A1 tenha ficado em 4/9 por distracção mas A2 foi claramente sólido
+      estimatedCode = "A2";
+    }
+
+    const overallAccuracy = totalAttempted > 0 ? Math.round((totalCorrect / totalAttempted) * 100) : 0;
+
+    return {
+      estimatedCode,
+      overallAccuracy,
+      totalCorrect,
+      totalIncorrect,
+      totalNotMyLevel,
+      totalAttempted,
+      levelStats,
+      skillStats
+    };
+  }
+
+  function renderFinalResult() {
+    stopAudio();
+    const evalData = evaluatePlacement();
+    const meta = LEVEL_META[evalData.estimatedCode];
+
+    el.topbarBadge.textContent = `Resultado · ${evalData.estimatedCode}`;
+    el.resLevelTitle.textContent = meta.title;
+    el.resLevelDesc.textContent = meta.desc;
+    el.resLevelSvg.innerHTML = meta.svg;
+    el.resStudent.textContent = state.studentName;
+    el.resContact.textContent = state.studentWhatsapp;
+
+    if (state.evaluatorName && state.evaluatorName.trim()) {
+      el.resTeacher.textContent = state.evaluatorName.trim();
+      el.resTeacherWrap.style.display = "inline";
+    } else {
+      el.resTeacherWrap.style.display = "none";
+    }
+
+    el.resAccuracy.textContent = `${evalData.overallAccuracy}%`;
+    el.resCorrect.textContent = String(evalData.totalCorrect);
+    el.resIncorrect.textContent = String(evalData.totalIncorrect);
+    el.resNotLevel.textContent = String(evalData.totalNotMyLevel);
+
+    // Desempenho por nível
+    el.resLevelsGrid.innerHTML = "";
+    LEVEL_ORDER.forEach(code => {
+      const st = evalData.levelStats[code];
+      let pillText = "Não alcançado";
+      let pillClass = "muted";
+      if (st.interrupted) {
+        pillText = "Interrompido (3x)";
+        pillClass = "warn";
+      } else if (st.demonstrated) {
+        pillText = "Capacidade Demonstrada";
+        pillClass = "ok";
+      } else if (st.reached > 0) {
+        pillText = "Necessita Consolidação";
+        pillClass = "warn";
+      }
+
+      const card = document.createElement("div");
+      card.className = "lvl-stat-card";
+      card.innerHTML = `
+        <div class="lvl-stat-top">
+          <strong>${escapeHtml(LEVEL_META[code].title)}</strong>
+          <span class="status-pill ${pillClass}">${pillText}</span>
+        </div>
+        <div class="lvl-stat-details">
+          <span>Corretas: <b>${st.correct}/${st.total}</b></span>
+          <span>Incorretas: <b>${st.incorrect}</b></span>
+          <span>"Not my level": <b>${st.notMyLevel}</b></span>
+        </div>
+      `;
+      el.resLevelsGrid.appendChild(card);
+    });
+
+    // Desempenho por competência
+    el.resSkillsList.innerHTML = "";
+    const strengths = [];
+    const improvements = [];
+
+    SKILLS_LIST.forEach(skill => {
+      const sk = evalData.skillStats[skill];
+      const pct = sk.attempted > 0 ? Math.round((sk.correct / sk.attempted) * 100) : 0;
+      const row = document.createElement("div");
+      row.className = "skill-row";
+      const scoreLabel = sk.attempted > 0
+        ? `${sk.correct}/${sk.attempted} (${pct}%)`
+        : (sk.notMyLevel > 0 ? `${sk.notMyLevel} "Not my level"` : "Não avaliado");
+      row.innerHTML = `
+        <div class="skill-name">${escapeHtml(skill)}</div>
+        <div class="skill-bar"><div class="skill-bar-fill" style="width:${pct}%"></div></div>
+        <div class="skill-score">${scoreLabel}</div>
+      `;
+      el.resSkillsList.appendChild(row);
+
+      if (sk.attempted > 0 && pct >= 70) {
+        strengths.push(`${skill}: bom domínio nas questões respondidas (${pct}% de acerto).`);
+      } else if (sk.attempted > 0 && pct < 70) {
+        improvements.push(`${skill}: reforçar precisão e prática (${pct}% nas questões respondidas).`);
+      } else if (sk.notMyLevel > 0) {
+        improvements.push(`${skill}: conteúdo sentido acima do nível actual (${sk.notMyLevel} marcações de "This is not my level").`);
+      }
+    });
+
+    // Resumo das capacidades demonstradas e melhorias
+    const demonstratedLevels = LEVEL_ORDER.filter(c => evalData.levelStats[c].demonstrated);
+    if (demonstratedLevels.length > 0) {
+      strengths.unshift(`Base consolidada nos níveis: ${demonstratedLevels.join(", ")}.`);
+    } else {
+      strengths.unshift("Início de percurso em língua inglesa (nível introdutório A1).");
+    }
+
+    if (state.writingText && state.writingText.trim()) {
+      const wc = state.writingText.trim().split(/\s+/).length;
+      strengths.push(`Writing submetido (${wc} palavras) para validação qualitativa do professor.`);
+    } else {
+      improvements.push("Writing: produção escrita não preenchida (requer avaliação presencial ou envio posterior).");
+    }
+
+    improvements.push("Speaking: realizar ou concluir entrevista oral com o professor para confirmação final.");
+
+    el.resStrengths.innerHTML = strengths.map(s => `<li>${escapeHtml(s)}</li>`).join("");
+    el.resImprovements.innerHTML = improvements.map(s => `<li>${escapeHtml(s)}</li>`).join("");
+
+    // Texto de relatório para WhatsApp / Copiar
+    const levelLines = LEVEL_ORDER.map(c => {
+      const st = evalData.levelStats[c];
+      return `${c}: ${st.correct}/${st.total} corretas | ${st.incorrect} erradas | ${st.notMyLevel} "Not my level"${st.interrupted ? " (Interrompido)" : ""}`;
+    }).join("\n");
+
+    const skillLines = SKILLS_LIST.map(s => {
+      const sk = evalData.skillStats[s];
+      const pct = sk.attempted > 0 ? Math.round((sk.correct / sk.attempted) * 100) : 0;
+      return `${s}: ${sk.correct}/${sk.attempted} (${pct}%)`;
+    }).join("\n");
+
+    lastGeneratedReport = `*ADMA ENGLISH CENTER — PLACEMENT TEST (A1–B2)*\n`
+      + `Nome: ${state.studentName}\n`
+      + `WhatsApp: ${state.studentWhatsapp}\n`
+      + `Nível Estimado: ${meta.title}\n`
+      + `Aproveitamento (respondidas): ${evalData.totalCorrect}/${evalData.totalAttempted} (${evalData.overallAccuracy}%)\n`
+      + `Incorretas: ${evalData.totalIncorrect} | "This is not my level": ${evalData.totalNotMyLevel}\n\n`
+      + `*Desempenho por Nível:*\n${levelLines}\n\n`
+      + `*Competências:*\n${skillLines}\n\n`
+      + `*Writing:*\n${state.writingText.trim() || "(não respondido)"}\n\n`
+      + `*Speaking (Avaliador ${state.evaluatorName.trim() || "pendente"}):*\n${state.speakingNotes.trim() || "(a avaliar pelo professor)"}`;
+
+    el.copyFeedback.classList.remove("visible");
+    switchScreen("result");
+  }
+
+  /* ============================================================
+   * INICIALIZAÇÃO & EVENTOS
+   * ============================================================ */
+  function init() {
+    if ("speechSynthesis" in window) window.speechSynthesis.getVoices();
+
+    const saved = loadState();
+    if (saved && saved.phase && saved.phase !== "intro" && saved.phase !== "result") {
+      const answeredCount = Object.keys(saved.answers || {}).length;
+      el.resumeInfo.textContent = `${saved.studentName} · ${answeredCount} perguntas registadas`;
+      el.resumeBanner.classList.add("visible");
+
+      el.btnResume.addEventListener("click", () => {
+        state = saved;
+        el.resumeBanner.classList.remove("visible");
+        if (state.phase === "level_intro") showLevelIntro(state.currentLevelIdx);
+        else if (state.phase === "question") { switchScreen("question"); renderCurrentQuestion(); }
+        else if (state.phase === "writing") showWritingScreen();
+        else if (state.phase === "speaking") showSpeakingScreen();
+        else showLevelIntro(0);
+      });
+
+      el.btnDiscard.addEventListener("click", () => {
+        clearState();
+        el.resumeBanner.classList.remove("visible");
+      });
+    }
+
+    el.studentName.addEventListener("input", () => {
+      if (el.studentName.value.trim()) {
+        el.studentName.classList.remove("invalid");
+        el.errName.classList.remove("visible");
+      }
+    });
+
+    el.studentWhatsapp.addEventListener("input", () => {
+      if (el.studentWhatsapp.value.trim()) {
+        el.studentWhatsapp.classList.remove("invalid");
+        el.errWhatsapp.classList.remove("visible");
+      }
+    });
+
+    el.introForm.addEventListener("submit", e => {
+      e.preventDefault();
+      const name = el.studentName.value.trim();
+      const contact = el.studentWhatsapp.value.trim();
+      let valid = true;
+
+      if (!name) {
+        el.studentName.classList.add("invalid");
+        el.errName.classList.add("visible");
+        valid = false;
+      }
+      if (!contact) {
+        el.studentWhatsapp.classList.add("invalid");
+        el.errWhatsapp.classList.add("visible");
+        valid = false;
+      }
+      if (!valid) return;
+
+      state = {
+        phase: "level_intro",
+        studentName: name,
+        studentWhatsapp: contact,
+        currentLevelIdx: 0,
+        questionOffsetInLevel: 0,
+        answers: {},
+        interruptedLevels: {},
+        consecutiveInterrupted: 0,
+        terminatedEarly: false,
+        terminationReason: "",
+        writingText: "",
+        speakingNotes: "",
+        evaluatorName: "",
+        playCounts: {}
+      };
+      saveState();
+      showLevelIntro(0);
+    });
+
+    el.btnStartLevel.addEventListener("click", () => {
+      switchScreen("question");
+      renderCurrentQuestion();
+    });
+
+    el.btnQBack.addEventListener("click", () => {
+      if (state.questionOffsetInLevel > 0) {
+        state.questionOffsetInLevel--;
+        saveState();
+        renderCurrentQuestion();
+      }
+    });
+
+    el.btnQNext.addEventListener("click", handleNextQuestion);
+
+    el.btnAdaptiveContinue.addEventListener("click", () => {
+      if (typeof adaptiveContinueCallback === "function") {
+        const cb = adaptiveContinueCallback;
+        adaptiveContinueCallback = null;
+        cb();
+      }
+    });
+
+    el.writingInput.addEventListener("input", () => {
+      state.writingText = el.writingInput.value;
+      saveState();
+      updateWritingWordCount();
+    });
+
+    el.btnWritingSkip.addEventListener("click", () => {
+      state.writingText = el.writingInput.value;
+      saveState();
+      showSpeakingScreen();
+    });
+
+    el.btnWritingNext.addEventListener("click", () => {
+      state.writingText = el.writingInput.value;
+      saveState();
+      showSpeakingScreen();
+    });
+
+    el.speakingNotes.addEventListener("input", () => {
+      state.speakingNotes = el.speakingNotes.value;
+      saveState();
+    });
+
+    el.evaluatorName.addEventListener("input", () => {
+      state.evaluatorName = el.evaluatorName.value;
+      saveState();
+    });
+
+    el.btnSpeakingBack.addEventListener("click", showWritingScreen);
+
+    el.btnFinishTest.addEventListener("click", () => {
+      state.speakingNotes = el.speakingNotes.value;
+      state.evaluatorName = el.evaluatorName.value;
+      saveState();
+      renderFinalResult();
+      clearState();
+    });
+
+    el.btnSendWhatsapp.addEventListener("click", () => {
+      const url = `https://wa.me/${ADMA_WHATSAPP_NUMBER}?text=${encodeURIComponent(lastGeneratedReport)}`;
+      window.open(url, "_blank", "noopener,noreferrer");
+    });
+
+    el.btnCopyResult.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(lastGeneratedReport);
+        el.copyFeedback.classList.add("visible");
+      } catch (_) {
+        prompt("Copie o resultado abaixo:", lastGeneratedReport);
+      }
+    });
+
+    el.btnPrintResult.addEventListener("click", () => window.print());
+
+    el.btnRestartTest.addEventListener("click", () => {
+      if (!confirm("Desejas iniciar um novo teste de nivelamento?")) return;
+      clearState();
+      state = {
+        phase: "intro",
+        studentName: "",
+        studentWhatsapp: "",
+        currentLevelIdx: 0,
+        questionOffsetInLevel: 0,
+        answers: {},
+        interruptedLevels: {},
+        consecutiveInterrupted: 0,
+        terminatedEarly: false,
+        terminationReason: "",
+        writingText: "",
+        speakingNotes: "",
+        evaluatorName: "",
+        playCounts: {}
+      };
+      el.studentName.value = "";
+      el.studentWhatsapp.value = "";
+      el.topbarBadge.textContent = "A1 – B2";
+      switchScreen("intro");
+    });
+
+    window.addEventListener("beforeunload", e => {
+      if (state.phase !== "intro" && state.phase !== "result") {
+        e.preventDefault();
+        e.returnValue = "";
+      }
+    });
+  }
+
+  init();
+})();
+</script>
+</body>
+</html>
